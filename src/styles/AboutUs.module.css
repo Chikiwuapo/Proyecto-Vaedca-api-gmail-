@@ -1,0 +1,243 @@
+.about {
+  position: relative;
+  background: var(--background);
+  color: var(--text);
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.about--dark {
+  background: var(--background);
+  color: var(--text);
+}
+
+.about--light {
+  background: var(--background);
+  color: var(--text);
+}
+
+.aboutBackground {
+  display: none; /* Oculta los gradientes decorativos */
+}
+
+.aboutContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 4rem;
+}
+
+.aboutText {
+  max-width: 600px;
+}
+
+.aboutTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  transition: color 0.3s;
+}
+
+.aboutDescription {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: var(--text-secondary);
+  transition: color 0.3s;
+}
+
+.contactBtn {
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: var(--primary-color);
+  border: none;
+  color: var(--white);
+  transition: all 0.3s ease;
+}
+
+.contactBtn:hover {
+  background: var(--secondary-color);
+  transform: translateY(-2px);
+}
+
+.aboutImage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.teamImage {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-xl);
+  transition: transform 0.3s ease;
+}
+
+.teamImage:hover {
+  transform: scale(1.02);
+}
+
+.featuresSection {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.featuresTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: var(--text);
+  transition: color 0.3s;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.featureCard {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.featureCard--dark {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+.featureCard--light {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+.featureCard:hover {
+  transform: translateY(-5px);
+  background: var(--gray-100);
+  border-color: var(--primary-color);
+}
+
+.featureIcon {
+  width: 60px;
+  height: 60px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 1.5rem;
+  color: var(--white);
+  transition: all 0.3s ease;
+}
+
+.featureCard:hover .featureIcon {
+  background: var(--secondary-color);
+  transform: scale(1.1);
+}
+
+.featureTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+  transition: color 0.3s;
+}
+
+.featureDescription {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  transition: color 0.3s;
+}
+
+@media (max-width: 1024px) {
+  .aboutContent {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .aboutTitle {
+    font-size: 2rem;
+  }
+
+  .featuresGrid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    min-height: auto;
+    padding: 4rem 0;
+  }
+
+  .aboutTitle {
+    font-size: 1.75rem;
+  }
+
+  .aboutDescription {
+    font-size: 1rem;
+  }
+
+  .contactBtn {
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+  }
+
+  .featuresGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .featureCard {
+    padding: 1.5rem;
+  }
+
+  .featuresTitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .aboutTitle {
+    font-size: 1.5rem;
+  }
+
+  .aboutDescription {
+    font-size: 0.9rem;
+  }
+
+  .contactBtn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .featureCard {
+    padding: 1rem;
+  }
+
+  .featureIcon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+}
