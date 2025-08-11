@@ -1,0 +1,261 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--background);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Botón Admin llamativo */
+.adminBtn {
+  --btn-bg: linear-gradient(135deg, color-mix(in oklab, var(--secondary-color) 30%, var(--primary-color)), var(--primary-color));
+  --btn-text: #fff;
+  --btn-ring: color-mix(in oklab, var(--secondary-color) 45%, transparent);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--secondary-color) 35%, var(--border));
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  transition: transform .1s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.adminBtn:hover { filter: brightness(1.07); box-shadow: 0 10px 28px rgba(0,0,0,.22); }
+.adminBtn:active { transform: translateY(1px) scale(.99); }
+.adminBtn:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--btn-ring); }
+
+.scrolled {
+  background: var(--background);
+  box-shadow: var(--shadow-md);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo h2 {
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1;
+}
+
+.logo span {
+  color: var(--gray-600);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.navList {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navList li button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.navList li button:hover {
+  color: var(--primary-color);
+}
+
+.navList li button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-color);
+  transition: width 0.3s ease;
+}
+
+.navList li button:hover::after {
+  width: 100%;
+}
+
+.mobileMenuBtn {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  gap: 4px;
+}
+
+.mobileMenuBtn span {
+  width: 25px;
+  height: 3px;
+  background: var(--gray-800);
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.mobileMenuBtn.active span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.mobileMenuBtn.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobileMenuBtn.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+.themeControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 1rem;
+}
+
+.themeToggle {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: 1.25rem;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s;
+}
+
+.themeToggle:hover {
+  color: var(--secondary-color);
+}
+
+.colorSelector {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Botón elegante para Iniciar/Cerrar sesión */
+.logoutBtn {
+  /* Colores basados en variables del tema */
+  --btn-bg: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  --btn-text: #fff;
+  --btn-ring: color-mix(in oklab, var(--primary-color) 40%, transparent);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px; /* pill */
+  border: 1px solid color-mix(in oklab, var(--primary-color) 30%, var(--border));
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.06);
+  transform: translateZ(0);
+  transition: transform 0.1s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.logoutBtn:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.logoutBtn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.logoutBtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--btn-ring);
+}
+
+@media (max-width: 768px) {
+  .mobileMenuBtn {
+    display: flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .nav.mobileOpen {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .navList {
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem 0;
+  }
+
+  .navList li button {
+    display: block;
+    width: 100%;
+    padding: 1rem 2rem;
+    text-align: left;
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .navList li button::after {
+    display: none;
+  }
+
+  .navList li:last-child button {
+    border-bottom: none;
+  }
+}
