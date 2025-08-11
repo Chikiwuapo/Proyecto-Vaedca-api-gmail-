@@ -1,0 +1,121 @@
+====================================
+CONTACT BACKEND - SETUP Y USO (Python + Flask + SQLite + Gmail SMTP)
+====================================
+
+RESUMEN
+- Endpoint: POST /contact
+- Guarda en SQLite (tabla contacts)
+- Envía email a: favio.vives.ruidias@gmail.com (por defecto)
+- Anti-spam: honeypot + rate limit por IP
+- Frontend: envia con fetch a VITE_CONTACT_API_BASE/contact
+
+ARCHIVOS CLAVE
+- src/backend/app.py             -> API Flask (+ CORS), endpoint /contact
+- src/backend/database.py        -> SQLite: init_db(), insert_contact()
+- src/backend/mailer.py          -> Envío SMTP (Gmail), Reply-To y headers
+- src/backend/requirements.txt   -> Dependencias backend
+- src/backend/.env.example       -> Variables de entorno de ejemplo
+- src/components/ContactForm.jsx -> Front: POST al backend y honeypot oculto
+
+REQUISITOS
+- Python 3.10+
+- pip
+
+INSTALACIÓN BACKEND (Windows PowerShell)
+1) Instalar dependencias:
+   pip install -r src/backend/requirements.txt
+
+2) Configurar variables de entorno (Gmail SMTP con App Password):
+   # Puerto del servidor
+   $env:PORT = "8000"
+   
+   # SMTP Gmail
+   $env:SMTP_HOST = "smtp.gmail.com"
+   $env:SMTP_PORT = "587"
+   $env:SMTP_USER = "TU_CORREO_GMAIL"
+   $env:SMTP_PASS = "TU_APP_PASSWORD_16"   # Contraseña de aplicación de Google
+   $env:SMTP_FROM = "TU_CORREO_GMAIL"      # Debe ser el mismo correo de SMTP_USER
+
+   # Destino de los correos (por defecto ya es este)
+   $env:CONTACT_TO_EMAIL = "favio.vives.ruidias@gmail.com"
+
+   # (Opcional) Límite por minuto por IP
+   $env:CONTACT_RATE_PER_MIN = "5"
+
+3) Ejecutar el backend:
+   python -m src.backend.app
+
+4) Base de datos SQLite:
+   - Se crea en: src/backend/contact.db
+   - Tabla: contacts (id, name, email, message, created_at)
+
+CONFIGURACIÓN GMAIL (APP PASSWORD)
+- Cuenta Google -> Seguridad -> Verificación en dos pasos: ACTIVAR
+- Contraseñas de aplicaciones -> App: Mail, Dispositivo: Otro ("web-publicitaria")
+- Copiar la contraseña de 16 caracteres y usarla como SMTP_PASS
+
+FRONTEND (.env.local en la raíz del proyecto)
+- Crear fichero .env.local con:
+  VITE_CONTACT_API_BASE=http://localhost:8000
+
+- En producción, usar la URL del backend desplegado (Render u otro):
+  VITE_CONTACT_API_BASE=https://your-backend.onrender.com
+
+ESQUEMA DEL API
+- Método: POST /contact
+- Content-Type: application/json
+- Body:
+  {
+    "nombre":  "string",
+    "email":   "string",
+    "mensaje": "string",
+    "website": "string"  # honeypot oculto (si se rellena, se ignora el envío)
+  }
+- Respuesta (éxito): { "success": true }
+- Respuesta (error validación): { "success": false, "error": "..." }
+- Respuesta (rate limit): HTTP 429 con { "success": false, "error": "..." }
+
+PRUEBA RÁPIDA
+- Con backend en http://localhost:8000
+  curl -X POST http://localhost:8000/contact \
+    -H "Content-Type: application/json" \
+    -d '{"nombre":"Juan","email":"juan@ejemplo.com","mensaje":"Hola!"}'
+
+CÓMO EVITAR SPAM / MEJORAR ENTREGABILIDAD
+- Usar Gmail con App Password (obligatorio). No funcionan las cuentas "menos seguras".
+- SMTP_FROM debe ser igual a SMTP_USER (tu Gmail).
+- Ya se añade cabecera Reply-To con el email del remitente.
+- Honeypot y rate limit reducen abuso automatizado.
+- Si llega a SPAM al inicio, marca como "No es spam" para entrenar.
+
+DESPLIEGUE (Render u otros)
+- Backend:
+  - Definir variables de entorno: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM, CONTACT_TO_EMAIL, CONTACT_SUBJECT_PREFIX, CONTACT_RATE_PER_MIN, PORT
+  - Comando de arranque (ej.): python -m src.backend.app
+- Frontend:
+  - VITE_CONTACT_API_BASE apuntando a la URL del backend
+
+CAMBIAR EL DESTINATARIO
+- Editar variable de entorno CONTACT_TO_EMAIL o modificar en app.py
+  (por defecto ya apunta a: favio.vives.ruidias@gmail.com)
+
+NOTAS DE SEGURIDAD
+- No subir App Password al repositorio.
+- Usar variables de entorno en el hosting.
+- Considerar ReCAPTCHA v3 si se detecta más spam.
+
+TROUBLESHOOTING
+- 401/535 en SMTP: revisa usuario/contraseña (App Password) o 2FA.
+- No llegan correos: revisa SPAM, verifica SMTP_FROM == SMTP_USER.
+- CORS en fetch: asegúrate de usar la URL correcta en VITE_CONTACT_API_BASE.
+- DB no se crea: verifica permisos de escritura en src/backend/.
+
+LISTA DE ARCHIVOS TOCADOS
+- src/backend/app.py
+- src/backend/database.py
+- src/backend/mailer.py
+- src/backend/requirements.txt
+- src/backend/.env.example
+- src/components/ContactForm.jsx
+
+FIN
